@@ -8,9 +8,10 @@
     <meta name="theme-color" content="#121416">
     <link rel="icon" type="image/png" href="assets/icon.png">
     <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="style.css?v=5">
+    <link rel="stylesheet" href="style.css?v=6">
   </head>
   <body>
+    <canvas id="cursor-grid" class="cursor-grid-bg" aria-hidden="true"></canvas>
     <header class="topbar">
       <div class="container topbar-inner">
         <a class="brand" href="#top" aria-label="Wublet home">
@@ -322,6 +323,7 @@
       </div>
     </footer>
 
+    <script src="cursor-grid.js?v=1" defer></script>
     <script src="app.js?v=5" defer></script>
   </body>
 </html>
