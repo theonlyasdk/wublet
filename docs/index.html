@@ -137,7 +137,7 @@
       <section id="features" class="section container">
         <div class="section-head">
           <div>
-            <h2>Built like a studio insert</h2>
+            <h2>Features</h2>
             <p class="muted">Every control maps straight to a real-time 48 kHz Rust DSP chain.</p>
           </div>
         </div>
@@ -222,7 +222,7 @@
       <section id="setup" class="section container reveal">
         <div class="section-head">
           <div>
-            <h2>Up and running in a minute</h2>
+            <h2>How to install?</h2>
             <p class="muted">No driver signing hacks or registry editing required.</p>
           </div>
         </div>
@@ -261,20 +261,36 @@
       <section id="faq" class="section container accordion reveal" aria-labelledby="faq-heading">
         <h2 id="faq-heading">Frequently asked questions</h2>
         <details>
+          <summary>Why do I need VB-CABLE, and is it free?</summary>
+          <p>Windows doesn't let regular apps intercept audio from Spotify, Chrome, or games directly. VB-CABLE is a free virtual audio cable that lets Windows send sound to Wublet first, which then shapes it and plays it through your real speakers or headphones.</p>
+        </details>
+        <details>
+          <summary>Does Wublet work with Bluetooth headphones and switching outputs?</summary>
+          <p>Yes. Pair your Bluetooth headphones in Windows first, then pick them from the Listening output dropdown in Wublet. You can even assign a different EQ preset to each pair of headphones or speakers so Wublet switches automatically.</p>
+        </details>
+        <details>
+          <summary>Can Wublet start automatically with Windows?</summary>
+          <p>Yes. Right-click the Wublet icon in your system tray and check <strong>Open at startup</strong> so your EQ is always active when you boot up.</p>
+        </details>
+        <details>
+          <summary>Will cranking the Bass knob distort or clip my audio?</summary>
+          <p>No. Wublet's Bass control uses available headroom to boost lows cleanly and backs off automatically near 0 dBFS, backed by a built-in output peak limiter.</p>
+        </details>
+        <details>
           <summary>What happens when I close the window?</summary>
-          <p>Closing the window minimizes Wublet to the Windows system tray so audio processing continues uninterrupted. You can toggle this behavior in Settings or from the tray menu.</p>
+          <p>Closing the window hides Wublet to the Windows system tray so your music keeps playing with EQ applied. You can change this behavior in Settings or from the tray menu.</p>
         </details>
         <details>
-          <summary>How does quitting affect my Windows audio output?</summary>
-          <p>Quitting from the tray automatically restores your previous Windows playback defaults after automatic setup. If you routed audio manually, switch Windows back to a physical output before quitting.</p>
+          <summary>Will quitting mess up my Windows sound?</summary>
+          <p>No—quitting from the tray automatically switches Windows back to your speakers or headphones. If you set up routing manually, switch Windows back to a physical output before quitting.</p>
         </details>
         <details>
-          <summary>Why isn't a specific app's audio going through Wublet?</summary>
-          <p>Apps configured to output directly to another playback device (or using exclusive mode) bypass the default Windows virtual endpoint and play outside this signal path.</p>
+          <summary>Why isn't a specific app or game changing when I tweak the EQ?</summary>
+          <p>If an app is set to output directly to your headphones/speakers (instead of the Windows default) or uses exclusive audio mode, it bypasses the virtual cable and plays straight to that device.</p>
         </details>
         <details>
-          <summary>Where does Wublet store its config and presets?</summary>
-          <p>All presets, device mappings, and settings are stored locally in <code>%LOCALAPPDATA%\ASDK\Wublet</code>.</p>
+          <summary>Where does Wublet store its settings and presets?</summary>
+          <p>Everything—presets, per-device mappings, and preferences—is saved locally in <code>%LOCALAPPDATA%\ASDK\Wublet</code>.</p>
         </details>
       </section>
     </main>
