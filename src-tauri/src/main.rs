@@ -25,6 +25,7 @@ struct Library {
     restore: Option<PlaybackRestore>,
     suspended: bool,
     quit_on_close: bool,
+    tray_notified: bool,
 }
 
 #[derive(Clone, Deserialize, Serialize)]
@@ -422,6 +423,44 @@ fn assign_device_preset(
     })
 }
 
+fn notify_tray_minimized() {
+    use std::os::windows::process::CommandExt;
+    use windows::{
+        Data::Xml::Dom::XmlDocument,
+        Win32::System::Com::{CoInitializeEx, CoUninitialize, COINIT_MULTITHREADED},
+        UI::Notifications::{ToastNotification, ToastNotificationManager},
+    };
+    const CREATE_NO_WINDOW: u32 = 0x0800_0000;
+    const APP_ID: &str = "audio.wublet.desktop";
+    let _ = std::process::Command::new("reg")
+        .args([
+            "add",
+            &format!(r"HKCU\Software\Classes\AppUserModelId\{APP_ID}"),
+            "/v",
+            "DisplayName",
+            "/t",
+            "REG_SZ",
+            "/d",
+            "Wublet",
+            "/f",
+        ])
+        .creation_flags(CREATE_NO_WINDOW)
+        .status();
+    let _ = unsafe { CoInitializeEx(None, COINIT_MULTITHREADED) };
+    let _ = (|| -> windows_core::Result<()> {
+        let xml = XmlDocument::new()?;
+        xml.LoadXml(windows_core::h!(
+            "<toast><visual><binding template=\"ToastGeneric\"><text>Wublet is running in the tray</text><text>Audio processing continues in the background. Right-click the tray icon to open or quit.</text></binding></visual></toast>"
+        ))?;
+        let toast = ToastNotification::CreateToastNotification(&xml)?;
+        ToastNotificationManager::CreateToastNotifierWithId(windows_core::h!(
+            "audio.wublet.desktop"
+        ))?
+        .Show(&toast)
+    })();
+    unsafe { CoUninitialize() };
+}
+
 #[tauri::command]
 fn sound_settings() -> Result<(), String> {
     std::process::Command::new("explorer.exe")
@@ -574,6 +613,15 @@ fn main() {
                     });
                 } else {
                     let _ = window.hide();
+                    let should_notify = window
+                        .state::<App>()
+                        .library
+                        .lock()
+                        .map(|data| !data.tray_notified)
+                        .unwrap_or(false);
+                    if should_notify && window.state::<App>().update(|data| data.tray_notified = true).is_ok() {
+                        std::thread::spawn(notify_tray_minimized);
+                    }
                 }
             }
         })

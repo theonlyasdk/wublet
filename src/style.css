@@ -188,7 +188,7 @@ h2 { font-size: 24px; }
 .knob-tick { stroke-width: 2; stroke-linecap: round; }
 .knob circle { fill: #252a2e; stroke: #4b5359; }
 
-.dropdown { display: inline-flex; align-items: center; justify-content: space-between; gap: 11px; }
+.dropdown { display: inline-flex; align-items: center; justify-content: space-between; gap: 11px; min-width: 0; }
 .dropdown-value { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
 .dropdown-value > * { white-space: nowrap; }
 .dropdown > .dropdown-value { display: block; flex: 1 1 auto; text-align: left; }
@@ -209,13 +209,9 @@ h2 { font-size: 24px; }
 .dropdown-item[data-state="checked"] { color: var(--accent); }
 .dropdown-separator { height: 1px; margin: 4px 6px; background: var(--border); }
 .dropdown-group-label { padding: 4px 9px 2px; color: var(--muted); font-size: 11px; font-weight: 500; }
-.device-presets { display: grid; gap: 8px; padding-top: 4px; border-top: 1px solid var(--border); }
-.device-presets h3 { margin: 0; font-size: 12px; font-weight: 500; color: var(--muted); }
-.device-preset-row { display: flex; align-items: center; gap: 10px; min-width: 0; }
-.device-preset-row > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; }
-.device-preset-row .dropdown { flex: 0 0 auto; max-width: 190px; }
 
 dialog { color: inherit; width: min(560px, calc(100% - 36px)); max-height: calc(100% - 36px); padding: 0; border: 1px solid #3b4148; border-radius: 12px; background: #1b1e22; box-shadow: 0 16px 64px #0008; }
+dialog:focus-visible { outline: none; }
 dialog::backdrop { background: #060809b8; }
 .dialog-body { padding: 20px; }
 .dialog-head { margin-bottom: 16px; }
@@ -233,7 +229,7 @@ dialog::backdrop { background: #060809b8; }
 dialog:has(.settings-layout) { width: min(600px, calc(100% - 36px)); height: min(385px, calc(100% - 36px)); }
 .settings-layout { height: 287px; min-height: 0; }
 .settings-layout .preferences { overflow: auto; padding: 2px 5px 8px; min-height: 0; }
-.settings-layout .preferences > .dropdown { width: 100%; margin: 0; }
+.settings-layout .preferences > .dropdown { width: 100%; min-width: 0; margin: 0; }
 .settings-layout .preferences > .knob-control { justify-self: start; }
 .preferences > .tone-settings { display: grid; grid-template-columns: minmax(0, 1fr); align-items: stretch; gap: 10px; }
 .tone-settings section { display: grid; grid-template-columns: minmax(55px, 1fr) repeat(2, minmax(66px, 1fr)); align-items: center; padding: 8px 6px; border-bottom: 1px solid var(--border); }
@@ -245,8 +241,13 @@ dialog:has(.settings-layout) { width: min(600px, calc(100% - 36px)); height: min
 .settings-tabs { display: flex; flex-direction: column; align-items: stretch; gap: 4px; border-right: 1px solid var(--border); padding-right: 8px; }
 .settings-tabs button { justify-content: start; border-color: transparent; background: transparent; }
 .settings-tabs button[aria-selected="true"] { background: #2a3639; color: var(--accent); }
-.preferences { display: grid; align-content: start; min-width: 0; gap: 14px; }
-.preferences > * { display: flex; align-items: center; gap: 8px; }
+.preferences { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; min-width: 0; gap: 14px; }
+.preferences > * { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.preferences > .device-presets { display: grid; grid-template-columns: minmax(0, 1fr); align-items: stretch; gap: 8px; padding-top: 10px; border-top: 1px solid var(--border); }
+.device-presets h3 { margin: 0; font-size: 12px; font-weight: 500; color: var(--muted); }
+.device-preset-row { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.device-preset-row > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; }
+.device-preset-row .dropdown { flex: 0 1 auto; min-width: 0; max-width: 190px; }
 .preferences > .knob-control { display: grid; }
 .preferences > .dropdown { max-width: 100%; margin-left: 0; }
 .preferences input, .preferences .dropdown { margin-left: auto; }
