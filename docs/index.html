@@ -8,7 +8,7 @@
     <meta name="theme-color" content="#121416">
     <link rel="icon" type="image/png" href="assets/icon.png">
     <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="style.css?v=3">
+    <link rel="stylesheet" href="style.css?v=4">
   </head>
   <body>
     <header class="topbar">
@@ -134,21 +134,27 @@
         </div>
 
         <div class="bento-grid">
-          <article class="card bento-wide-7 reveal" style="--card-accent: #9ae4cc">
-            <div class="card-head">
-              <span class="card-icon" aria-hidden="true">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h4l3-8 4 10 3-6h4"/></svg>
-              </span>
-              <h3>Parametric EQ</h3>
+          <article class="card bento-wide-7 card-has-list reveal" style="--card-accent: #9ae4cc">
+            <div class="card-main">
+              <div class="card-head">
+                <span class="card-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h4l3-8 4 10 3-6h4"/></svg>
+                </span>
+                <h3>Parametric EQ</h3>
+              </div>
+              <p>Up to 16 stereo bands with Bell, Low/High Shelf, Low/High Cut, and Notch filters, smoothed biquad transitions, and an adjustable ±6 to ±36 dB graph range with live FFT spectrum overlay.</p>
             </div>
-            <p>Up to 16 stereo bands with Bell, Low/High Shelf, Low/High Cut, and Notch filters, smoothed biquad transitions, and an adjustable ±6 to ±36 dB graph range with live FFT spectrum overlay.</p>
-            <div class="card-tags"><span>16 bands</span><span>6 filter shapes</span><span>Live FFT</span></div>
+            <ul class="card-list">
+              <li>16 bands</li>
+              <li>6 filter shapes</li>
+              <li>Live FFT</li>
+            </ul>
           </article>
 
           <article class="card bento-wide-5 reveal" style="--card-accent: #73e0c2">
             <div class="card-head">
               <span class="card-icon" aria-hidden="true">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>
               </span>
               <h3>Adaptive Bass &amp; Peak Limiter</h3>
             </div>
@@ -158,7 +164,7 @@
           <article class="card bento-wide-4 reveal" style="--card-accent: #e5b48e">
             <div class="card-head">
               <span class="card-icon" aria-hidden="true">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15c2-4 5-6 10-7"/></svg>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15c2-4 5-6 10-7"/></svg>
               </span>
               <h3>Compressor</h3>
             </div>
@@ -168,7 +174,7 @@
           <article class="card bento-wide-4 reveal" style="--card-accent: #efa195">
             <div class="card-head">
               <span class="card-icon" aria-hidden="true">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
               </span>
               <h3>Saturation &amp; Tone</h3>
             </div>
@@ -178,24 +184,28 @@
           <article class="card bento-wide-4 reveal" style="--card-accent: #aab8f1">
             <div class="card-head">
               <span class="card-icon" aria-hidden="true">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8"/><path d="M3.6 15h16.8"/><path d="M12 3a14.5 14.5 0 0 0 0 18"/><path d="M12 3a14.5 14.5 0 0 1 0 18"/></svg>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8"/><path d="M3.6 15h16.8"/><path d="M12 3a14.5 14.5 0 0 0 0 18"/><path d="M12 3a14.5 14.5 0 0 1 0 18"/></svg>
               </span>
               <h3>Vectorscope &amp; Spectrogram</h3>
             </div>
             <p>Mono-anchor lows with Spatial Expander &amp; Stereo Width, and double-click the analyzers for spotlight view.</p>
           </article>
 
-          <article class="card bento-wide-12 reveal" style="--card-accent: #83aaff">
-            <div class="card-head">
-              <span class="card-icon" aria-hidden="true">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg>
-              </span>
-              <h3>Per-Device Presets &amp; System Tray</h3>
-            </div>
-            <div class="bento-row-split">
+          <article class="card bento-wide-12 card-has-list reveal" style="--card-accent: #83aaff">
+            <div class="card-main">
+              <div class="card-head">
+                <span class="card-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg>
+                </span>
+                <h3>Per-Device Presets &amp; System Tray</h3>
+              </div>
               <p>Assign presets to specific headphones, speakers, or Bluetooth outputs so Wublet switches profiles automatically when your output changes, and restores Windows defaults cleanly when you quit.</p>
-              <div class="card-tags"><span>Auto-switch presets</span><span>Minimize to tray</span><span>Run at startup</span></div>
             </div>
+            <ul class="card-list">
+              <li>Auto-switch presets</li>
+              <li>Minimize to tray</li>
+              <li>Run at startup</li>
+            </ul>
           </article>
         </div>
       </section>
