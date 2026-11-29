@@ -14,30 +14,37 @@
 
   const PRESETS = {
     "Warm & Musical": [
-      { id: 1, shape: "bell", hz: 250, gain: 1.5, q: 0.8 },
-      { id: 2, shape: "bell", hz: 3200, gain: -1.5, q: 1.4 },
-      { id: 3, shape: "highShelf", hz: 10000, gain: 1.0, q: 0.707 },
+      { id: 1, shape: "bell", hz: 250, gain: 2.5, q: 0.8 },
+      { id: 2, shape: "bell", hz: 3200, gain: -2.0, q: 1.4 },
+      { id: 3, shape: "highShelf", hz: 10000, gain: 1.5, q: 0.707 },
     ],
     "Bass Boost": [
-      { id: 1, shape: "lowShelf", hz: 90, gain: 5.5, q: 0.707 },
-      { id: 2, shape: "bell", hz: 60, gain: 2.5, q: 0.9 },
-      { id: 3, shape: "bell", hz: 220, gain: -1.5, q: 1.2 },
+      { id: 1, shape: "lowShelf", hz: 100, gain: 6.5, q: 0.707 },
+      { id: 2, shape: "bell", hz: 60, gain: 3.0, q: 0.9 },
+      { id: 3, shape: "bell", hz: 240, gain: -2.0, q: 1.2 },
     ],
     "Vocal Clarity": [
-      { id: 1, shape: "lowCut", hz: 80, gain: 0, q: 0.707 },
-      { id: 2, shape: "bell", hz: 240, gain: -2.0, q: 1.1 },
-      { id: 3, shape: "bell", hz: 2800, gain: 3.0, q: 1.0 },
-      { id: 4, shape: "bell", hz: 6000, gain: 1.5, q: 1.2 },
+      { id: 1, shape: "lowCut", hz: 90, gain: 0, q: 0.707 },
+      { id: 2, shape: "bell", hz: 240, gain: -3.0, q: 1.1 },
+      { id: 3, shape: "bell", hz: 2800, gain: 4.5, q: 1.0 },
+      { id: 4, shape: "bell", hz: 6500, gain: 2.0, q: 1.2 },
     ],
     "Electronic & Pop": [
-      { id: 1, shape: "lowShelf", hz: 90, gain: 4.5, q: 0.707 },
-      { id: 2, shape: "bell", hz: 550, gain: -2.0, q: 0.9 },
-      { id: 3, shape: "bell", hz: 3500, gain: 2.5, q: 1.0 },
-      { id: 4, shape: "highShelf", hz: 10000, gain: 2.5, q: 0.707 },
+      { id: 1, shape: "lowShelf", hz: 95, gain: 5.5, q: 0.707 },
+      { id: 2, shape: "bell", hz: 550, gain: -2.5, q: 0.9 },
+      { id: 3, shape: "bell", hz: 3500, gain: 3.5, q: 1.0 },
+      { id: 4, shape: "highShelf", hz: 10000, gain: 3.0, q: 0.707 },
     ],
     "Flat": [
       { id: 1, shape: "bell", hz: 1000, gain: 0, q: 1.0 },
     ],
+  };
+
+  const SHAPE_MAP = {
+    bell: "peaking",
+    lowShelf: "lowshelf",
+    highShelf: "highshelf",
+    lowCut: "highpass",
   };
 
   let activePreset = "Warm & Musical";
@@ -49,9 +56,14 @@
   const svg = document.getElementById("eq-svg");
   const readout = document.getElementById("node-readout");
   const bypassBtn = document.getElementById("bypass-btn");
+  const playBtn = document.getElementById("play-btn");
+  const playIcon = document.getElementById("play-icon");
+  const playLabel = document.getElementById("play-label");
   const previewDot = document.getElementById("preview-dot");
   const previewStatus = document.getElementById("preview-status");
   const presetTabs = document.getElementById("preset-tabs");
+  const meterL = document.getElementById("meter-l");
+  const meterR = document.getElementById("meter-r");
 
   const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
   const xFromHz = (hz) => INSET + (Math.log10(hz / 20) / 3) * PLOT_W;
@@ -60,6 +72,165 @@
   const dbFromY = (y) => clamp(((MID_Y - y) / (MID_Y - TOP)) * RANGE, -RANGE, RANGE);
   const fmtHz = (hz) => (hz >= 1000 ? `${(hz / 1000).toFixed(hz >= 10000 ? 0 : 1)} kHz` : `${Math.round(hz)} Hz`);
   const fmtDb = (db) => `${db > 0 ? "+" : ""}${db.toFixed(1)} dB`;
+
+  // Web Audio live synth loop routed through active BiquadFilterNodes
+  let audioCtx = null;
+  let masterGain = null;
+  let filterNodes = [];
+  let analyser = null;
+  let loopTimer = null;
+  let meterRaf = null;
+  let playing = false;
+  let stepIndex = 0;
+
+  function syncAudioFilters() {
+    if (!audioCtx || !masterGain) return;
+    filterNodes.forEach((n) => n.disconnect());
+    filterNodes = [];
+    if (bypassed || bands.length === 0) {
+      return;
+    }
+    filterNodes = bands.map((b) => {
+      const f = audioCtx.createBiquadFilter();
+      f.type = SHAPE_MAP[b.shape] || "peaking";
+      f.frequency.setValueAtTime(clamp(b.hz, 20, 20000), audioCtx.currentTime);
+      f.Q.setValueAtTime(b.q, audioCtx.currentTime);
+      f.gain.setValueAtTime(b.shape === "lowCut" ? 0 : b.gain, audioCtx.currentTime);
+      return f;
+    });
+    for (let i = 0; i < filterNodes.length - 1; i++) {
+      filterNodes[i].connect(filterNodes[i + 1]);
+    }
+    filterNodes[filterNodes.length - 1].connect(analyser);
+  }
+
+  function connectSource(node) {
+    if (filterNodes.length > 0) node.connect(filterNodes[0]);
+    else node.connect(analyser);
+  }
+
+  function triggerStep() {
+    if (!audioCtx || !playing) return;
+    const now = audioCtx.currentTime;
+    const step = stepIndex++ % 16;
+
+    // Warm sub/bass pulse on beats 0, 3, 6, 8, 11, 14
+    const bassNotes = [55, 55, 65.41, 49, 43.65, 55];
+    if ([0, 3, 6, 8, 11, 14].includes(step)) {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "triangle";
+      const freq = bassNotes[step % bassNotes.length];
+      osc.frequency.setValueAtTime(freq * 1.4, now);
+      osc.frequency.exponentialRampToValueAtTime(freq, now + 0.045);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(0.32, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.34);
+      osc.connect(gain);
+      connectSource(gain);
+      osc.start(now);
+      osc.stop(now + 0.36);
+    }
+
+    // Warm chord pad every 4 steps
+    if (step % 4 === 0) {
+      const chords = [
+        [220, 261.63, 329.63, 392.0],
+        [196, 246.94, 293.66, 349.23],
+        [174.61, 220, 261.63, 329.63],
+        [164.81, 196, 246.94, 293.66],
+      ];
+      const chord = chords[Math.floor(step / 4) % chords.length];
+      for (const f of chord) {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(f, now);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(0.045, now + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.62);
+        osc.connect(gain);
+        connectSource(gain);
+        osc.start(now);
+        osc.stop(now + 0.65);
+      }
+    }
+
+    // Crisp hi-hat tick on off-beats for high-frequency response
+    if (step % 2 === 1) {
+      const len = Math.floor(audioCtx.sampleRate * 0.05);
+      const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.25));
+      const src = audioCtx.createBufferSource();
+      const hp = audioCtx.createBiquadFilter();
+      const g = audioCtx.createGain();
+      src.buffer = buf;
+      hp.type = "highpass";
+      hp.frequency.value = 6000;
+      g.gain.value = 0.09;
+      src.connect(hp);
+      hp.connect(g);
+      connectSource(g);
+      src.start(now);
+    }
+  }
+
+  function updateMeters() {
+    if (!playing || !analyser) {
+      meterL.style.clipPath = "inset(100% 0 0)";
+      meterR.style.clipPath = "inset(100% 0 0)";
+      return;
+    }
+    const buf = new Uint8Array(analyser.fftSize);
+    analyser.getByteTimeDomainData(buf);
+    let peak = 0;
+    for (let i = 0; i < buf.length; i++) {
+      const v = Math.abs((buf[i] - 128) / 128);
+      if (v > peak) peak = v;
+    }
+    const pct = clamp(peak * 175, 4, 96);
+    meterL.style.clipPath = `inset(${100 - pct}% 0 0)`;
+    meterR.style.clipPath = `inset(${100 - Math.max(4, pct - 3)}% 0 0)`;
+    meterRaf = requestAnimationFrame(updateMeters);
+  }
+
+  function togglePlay() {
+    if (!playing) {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new Ctx();
+        analyser = audioCtx.createAnalyser();
+        analyser.fftSize = 256;
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = 0.7;
+        analyser.connect(masterGain);
+        masterGain.connect(audioCtx.destination);
+      }
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      playing = true;
+      syncAudioFilters();
+      stepIndex = 0;
+      triggerStep();
+      loopTimer = setInterval(triggerStep, 175);
+      updateMeters();
+    } else {
+      playing = false;
+      clearInterval(loopTimer);
+      cancelAnimationFrame(meterRaf);
+      updateMeters();
+    }
+    playBtn.setAttribute("aria-pressed", String(playing));
+    playLabel.textContent = playing ? "Stop sample" : "Play sample";
+    playIcon.innerHTML = playing
+      ? '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>'
+      : '<polygon points="6 3 20 12 6 21 6 3"/>';
+    previewStatus.textContent = bypassed
+      ? "Bypassed"
+      : playing
+      ? "Playing sample · Drag nodes or switch presets"
+      : "Active · 48 kHz · Drag nodes or play sample";
+  }
 
   function coeffs(band) {
     const w = (2 * Math.PI * band.hz) / RATE;
@@ -130,11 +301,10 @@
       pts.push(`${xFromHz(hz).toFixed(1)},${yFromDb(db).toFixed(1)}`);
     }
 
-    const fill = svgEl("polygon", {
+    svg.appendChild(svgEl("polygon", {
       points: `${INSET},${MID_Y} ${pts.join(" ")} ${INSET + PLOT_W},${MID_Y}`,
       fill: bypassed ? "rgba(90,99,108,0.08)" : "rgba(154,228,204,0.10)",
-    });
-    svg.appendChild(fill);
+    }));
     svg.appendChild(svgEl("polyline", { points: pts.join(" "), class: `eq-curve-sum${bypassed ? " bypassed" : ""}` }));
 
     for (const band of bands) {
@@ -173,10 +343,15 @@
     const rect = svg.getBoundingClientRect();
     const x = ((e.clientX - rect.left) / rect.width) * WIDTH;
     const y = ((e.clientY - rect.top) / rect.height) * HEIGHT;
-    const band = bands.find((b) => b.id === draggingId);
-    if (!band) return;
+    const idx = bands.findIndex((b) => b.id === draggingId);
+    if (idx < 0) return;
+    const band = bands[idx];
     band.hz = Math.round(hzFromX(x));
     if (band.shape !== "lowCut") band.gain = Math.round(dbFromY(y) * 10) / 10;
+    if (filterNodes[idx] && audioCtx) {
+      filterNodes[idx].frequency.setTargetAtTime(clamp(band.hz, 20, 20000), audioCtx.currentTime, 0.015);
+      if (band.shape !== "lowCut") filterNodes[idx].gain.setTargetAtTime(band.gain, audioCtx.currentTime, 0.015);
+    }
     render();
   });
 
@@ -193,6 +368,7 @@
     for (const child of presetTabs.querySelectorAll("button")) {
       child.setAttribute("aria-pressed", String(child === btn));
     }
+    syncAudioFilters();
     render();
   });
 
@@ -200,9 +376,15 @@
     bypassed = !bypassed;
     bypassBtn.setAttribute("aria-pressed", String(bypassed));
     previewDot.classList.toggle("live", !bypassed);
-    previewStatus.textContent = bypassed ? "Bypassed" : "Active · 48 kHz · Drag nodes to preview";
+    previewStatus.textContent = bypassed
+      ? "Bypassed"
+      : playing
+      ? "Playing sample · Drag nodes or switch presets"
+      : "Active · 48 kHz · Drag nodes or play sample";
+    syncAudioFilters();
     render();
   });
 
+  playBtn.addEventListener("click", togglePlay);
   render();
 })();
