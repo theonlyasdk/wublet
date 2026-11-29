@@ -1,0 +1,42 @@
+Third-Party Notices
+===================
+
+Wublet is built with the following third-party open-source libraries and assets.
+All licenses are permissive (MIT, Apache-2.0, ISC, or SIL OFL-1.1).
+
+Rust Crates
+-----------
+
+- tauri, tauri-build, @tauri-apps/api, @tauri-apps/cli
+  License: MIT OR Apache-2.0
+  Copyright (c) 2017 - Present Tauri Apps Contributors
+
+- windows, windows-core
+  License: MIT OR Apache-2.0
+  Copyright (c) Microsoft Corporation
+
+- serde, serde_json
+  License: MIT OR Apache-2.0
+  Copyright (c) 2014-present Erick Tryzelaar and David Tolnay
+
+Frontend Packages
+-----------------
+
+- react, react-dom
+  License: MIT
+  Copyright (c) Meta Platforms, Inc. and affiliates. / Facebook, Inc. and its affiliates.
+
+- @radix-ui/react-context-menu, @radix-ui/react-select
+  License: MIT
+  Copyright (c) 2022 WorkOS
+
+- lucide-react
+  License: ISC
+  Copyright (c) 2026 Lucide Icons and Contributors
+
+Fonts
+-----
+
+- Inter (public/inter.woff2)
+  License: SIL Open Font License 1.1 (see public/inter-OFL.txt)
+  Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)
