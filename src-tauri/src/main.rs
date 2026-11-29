@@ -586,7 +586,9 @@ fn main() {
                     }
                     _ => {}
                 });
-            if let Some(icon) = app.default_window_icon() {
+            if let Ok(icon) = tauri::image::Image::from_bytes(include_bytes!("../icons/tray.png")) {
+                tray = tray.icon(icon);
+            } else if let Some(icon) = app.default_window_icon() {
                 tray = tray.icon(icon.clone());
             }
             tray.build(app)?;

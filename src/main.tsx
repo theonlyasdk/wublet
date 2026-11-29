@@ -507,7 +507,7 @@ function App() {
       <header className="header">
         <h1><button type="button" className="title-switch" aria-label={routingOn ? "Turn Wublet off" : "Turn Wublet on"}
           aria-pressed={routingOn} disabled={busy} onClick={() => routingOn ? void turnOff() : void automaticSetup()}>
-          <span className="title-original" aria-hidden="true">Wublet</span>
+          <span className="title-original" aria-hidden="true"><img className="brand-mark" src="/icon.png" alt="" />Wublet</span>
           <span className="title-action" aria-hidden="true"><Power />{routingOn ? "Turn off" : "Turn on"}</span>
         </button></h1>
         <div className="header-controls">

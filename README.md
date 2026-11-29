@@ -1,4 +1,10 @@
-# Wublet
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/wublet-banner.png">
+    <source media="(prefers-color-scheme: light)" srcset="assets/wublet-banner-light.png">
+    <img src="assets/wublet-banner.png" alt="Wublet" width="560">
+  </picture>
+</p>
 
 A Windows desktop equalizer with a Rust audio engine and a Tauri interface. It includes stereo parametric EQ, adaptive bass, treble, a live spectrum, per-output presets, and a reorderable effects rack.
 
