@@ -55,18 +55,29 @@ h1, h2 { font-weight: 300; letter-spacing: -0.035em; line-height: 1.15; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 7px;
-  min-height: 34px;
-  padding: 0 13px;
+  gap: 9px;
+  min-height: 36px;
+  padding: 0 14px;
   border: 0;
   border-radius: 0;
   background: transparent;
   color: var(--text);
   font: inherit;
   font-size: 13px;
+  line-height: 1;
   cursor: pointer;
   text-decoration: none;
   white-space: nowrap;
+}
+.segmented-group svg,
+.play-btn svg,
+.bypass-btn svg,
+.quiet-link svg,
+.footer-links svg {
+  display: block;
+  flex: none;
+  width: 16px;
+  height: 16px;
 }
 .segmented-group > :first-child { border-top-left-radius: 5px; border-bottom-left-radius: 5px; }
 .segmented-group > :last-child { border-top-right-radius: 5px; border-bottom-right-radius: 5px; }
@@ -104,7 +115,7 @@ h1, h2 { font-weight: 300; letter-spacing: -0.035em; line-height: 1.15; }
 .lead { color: var(--muted); font-size: 16px; max-width: 62ch; }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 4px; }
 .hero-actions .segmented-group > a { min-height: 38px; padding: 0 16px; }
-.quiet-link { display: inline-flex; align-items: center; gap: 7px; color: var(--muted); font-size: 13px; padding: 2px 0; }
+.quiet-link { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; line-height: 1; padding: 4px 0; }
 .quiet-link:hover { color: var(--text); }
 .meta-note { color: var(--muted); font-size: 12px; }
 
@@ -129,15 +140,16 @@ h1, h2 { font-weight: 300; letter-spacing: -0.035em; line-height: 1.15; }
 .bypass-btn {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  min-height: 34px;
-  padding: 0 13px;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 14px;
   border: 1px solid var(--border);
   border-radius: 6px;
   background: var(--control);
   color: var(--text);
   font: inherit;
   font-size: 13px;
+  line-height: 1;
   cursor: pointer;
 }
 .play-btn:hover,
@@ -355,7 +367,7 @@ h1, h2 { font-weight: 300; letter-spacing: -0.035em; line-height: 1.15; }
 .footer-brand img { display: block; width: auto; }
 .footer-brand p { font-size: 12px; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 18px; font-size: 13px; }
-.footer-links a { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); }
+.footer-links a { display: inline-flex; align-items: center; gap: 7px; line-height: 1; color: var(--muted); }
 .footer-links a:hover { color: var(--text); text-decoration: none; }
 
 @media (max-width: 700px) {
