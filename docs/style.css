@@ -122,6 +122,7 @@ h1, h2 { font-weight: 300; letter-spacing: -0.035em; line-height: 1.15; }
 .meta-note { color: var(--muted); font-size: 12px; }
 
 .hero-window {
+  position: relative;
   margin: 0;
   border: 1px solid var(--border-strong);
   border-radius: 10px;
@@ -129,7 +130,27 @@ h1, h2 { font-weight: 300; letter-spacing: -0.035em; line-height: 1.15; }
   box-shadow: 0 24px 80px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(154, 228, 204, 0.06);
   overflow: hidden;
 }
-.hero-window > img { display: block; width: 100%; height: auto; }
+.hero-window > img,
+.hero-window > video {
+  display: block;
+  width: 100%;
+  border-radius: inherit;
+}
+.hero-window > img { height: auto; }
+.hero-demo {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  pointer-events: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .hero-window:hover .hero-demo { opacity: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-demo { transition: opacity 280ms cubic-bezier(0.23, 1, 0.32, 1); }
+}
 
 /* Sections */
 .section { padding: 48px 0; border-top: 1px solid #24282c; }

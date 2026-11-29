@@ -17,10 +17,10 @@
     holdTime: 0.35,
     fadeDuration: 0.75,
     lineWidth: 1,
-    maxOpacity: 0.55,
-    fillOpacity: 0.055,
-    gridOpacity: 0.035,
-    spotlight: 0.28,
+    maxOpacity: 0.24,
+    fillOpacity: 0.032,
+    gridOpacity: 0.028,
+    spotlight: 0.18,
     pulseSpeed: 650,
     edgeFade: 0.18,
   };
@@ -350,11 +350,24 @@ void main() {
     wake();
   }, { passive: true });
 
+  function updateScrollFade() {
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    if (maxScroll <= 0) {
+      canvas.style.opacity = "1";
+      return;
+    }
+    const progress = window.scrollY / maxScroll;
+    const opacity = progress > 0.65 ? clamp(1 - (progress - 0.65) / 0.3, 0, 1) : 1;
+    canvas.style.opacity = opacity.toFixed(3);
+  }
+
   document.documentElement.addEventListener("pointerleave", () => { pointer.inside = false; wake(); });
   document.addEventListener("visibilitychange", wake);
-  window.addEventListener("resize", () => { rebuild(); draw(); wake(); });
+  window.addEventListener("scroll", updateScrollFade, { passive: true });
+  window.addEventListener("resize", () => { rebuild(); draw(); wake(); updateScrollFade(); });
 
   rebuild();
+  updateScrollFade();
   if (introClock < 1) pulses.push({ x: view.width / 2, y: view.height / 2, t0: 0.15, strength: 0.6 });
   draw();
   wake();

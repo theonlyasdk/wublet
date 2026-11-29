@@ -699,5 +699,13 @@
   });
 
   playBtn.addEventListener("click", togglePlay);
+
+  const heroWindow = document.querySelector(".hero-window");
+  const heroDemo = heroWindow?.querySelector(".hero-demo");
+  if (heroWindow && heroDemo) {
+    heroWindow.addEventListener("pointerenter", () => { void heroDemo.play().catch(() => {}); });
+    heroWindow.addEventListener("pointerleave", () => { heroDemo.pause(); });
+  }
+
   render();
 })();
