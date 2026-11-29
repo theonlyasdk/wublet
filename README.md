@@ -53,4 +53,4 @@ The virtual endpoint's shared-mode mix feeds the EQ. The Bass control uses avail
 
 ## License
 
-Code is MIT. Wublet name and logo are trademarks. Forks must rename. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
+Licensed under the [MIT License](LICENSE) (see [NOTICE](NOTICE) for third-party credits). The **Wublet** name and logo are reserved, so please use a different name and icon if you distribute a fork.
