@@ -183,6 +183,8 @@ h1, h2 { font-weight: 300; letter-spacing: -0.035em; line-height: 1.15; }
 .grid-label { fill: #7c858e; font-size: 10px; font-variant-numeric: tabular-nums; }
 .eq-curve-sum { fill: none; stroke: #9ae4cc; stroke-width: 2; stroke-linejoin: round; }
 .eq-curve-sum.bypassed { stroke: #5a636c; }
+.spectrum-fill { fill: rgba(136, 164, 188, 0.16); }
+.spectrum-line { fill: none; stroke: rgba(154, 184, 206, 0.42); stroke-width: 1.2; stroke-linejoin: round; }
 .eq-band-node { cursor: grab; outline: none; }
 .eq-band-node:active { cursor: grabbing; }
 .eq-band-node circle.dot { fill: #192025; stroke-width: 1.8; }

@@ -180,18 +180,43 @@
     if (!playing || !analyser) {
       meterL.style.clipPath = "inset(100% 0 0)";
       meterR.style.clipPath = "inset(100% 0 0)";
+      if (spectrumFill && spectrumLine) {
+        spectrumFill.setAttribute("points", "");
+        spectrumLine.setAttribute("points", "");
+      }
       return;
     }
-    const buf = new Uint8Array(analyser.fftSize);
-    analyser.getByteTimeDomainData(buf);
+    const buf = new Float32Array(analyser.fftSize);
+    analyser.getFloatTimeDomainData(buf);
     let peak = 0;
     for (let i = 0; i < buf.length; i++) {
-      const v = Math.abs((buf[i] - 128) / 128);
+      const v = Math.abs(buf[i]);
       if (v > peak) peak = v;
     }
-    const pct = clamp(peak * 175, 4, 96);
+    const db = peak > 0 ? 20 * Math.log10(peak) : -60;
+    const pct = clamp(((db + 48) / 48) * 100, 4, 96);
     meterL.style.clipPath = `inset(${100 - pct}% 0 0)`;
     meterR.style.clipPath = `inset(${100 - Math.max(4, pct - 3)}% 0 0)`;
+
+    if (spectrumFill && spectrumLine) {
+      const bins = new Float32Array(analyser.frequencyBinCount);
+      analyser.getFloatFrequencyData(bins);
+      const nyquist = audioCtx.sampleRate / 2;
+      const pts = [];
+      for (let i = 0; i <= 120; i++) {
+        const hz = 20 * 1000 ** (i / 120);
+        const exactBin = (hz / nyquist) * (bins.length - 1);
+        const lo = Math.floor(exactBin);
+        const hi = Math.min(bins.length - 1, lo + 1);
+        const frac = exactBin - lo;
+        const binDb = bins[lo] + (bins[hi] - bins[lo]) * frac;
+        const norm = clamp((binDb + 84) / 68, 0, 1);
+        const y = BOTTOM - norm * (BOTTOM - TOP);
+        pts.push(`${xFromHz(hz).toFixed(1)},${y.toFixed(1)}`);
+      }
+      spectrumLine.setAttribute("points", pts.join(" "));
+      spectrumFill.setAttribute("points", `${INSET},${BOTTOM} ${pts.join(" ")} ${INSET + PLOT_W},${BOTTOM}`);
+    }
     meterRaf = requestAnimationFrame(updateMeters);
   }
 
@@ -201,7 +226,8 @@
         const Ctx = window.AudioContext || window.webkitAudioContext;
         audioCtx = new Ctx();
         analyser = audioCtx.createAnalyser();
-        analyser.fftSize = 256;
+        analyser.fftSize = 2048;
+        analyser.smoothingTimeConstant = 0.78;
         masterGain = audioCtx.createGain();
         masterGain.gain.value = 0.7;
         analyser.connect(masterGain);
@@ -276,6 +302,9 @@
     return node;
   }
 
+  let spectrumFill = null;
+  let spectrumLine = null;
+
   function render() {
     svg.replaceChildren();
     for (const hz of FREQ_TICKS) {
@@ -292,6 +321,11 @@
       label.textContent = db > 0 ? `+${db}` : String(db);
       svg.appendChild(label);
     }
+
+    spectrumFill = svgEl("polygon", { class: "spectrum-fill", points: "" });
+    spectrumLine = svgEl("polyline", { class: "spectrum-line", points: "" });
+    svg.appendChild(spectrumFill);
+    svg.appendChild(spectrumLine);
 
     const activeCoeffs = bypassed ? [] : bands.map(coeffs);
     const pts = [];
