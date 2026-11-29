@@ -350,14 +350,16 @@ void main() {
     wake();
   }, { passive: true });
 
+  const playground = document.getElementById("playground");
   function updateScrollFade() {
-    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-    if (maxScroll <= 0) {
+    if (!playground) {
       canvas.style.opacity = "1";
       return;
     }
-    const progress = window.scrollY / maxScroll;
-    const opacity = progress > 0.65 ? clamp(1 - (progress - 0.65) / 0.3, 0, 1) : 1;
+    const top = playground.getBoundingClientRect().top;
+    const start = window.innerHeight * 0.78;
+    const end = window.innerHeight * 0.28;
+    const opacity = clamp((top - end) / Math.max(1, start - end), 0, 1);
     canvas.style.opacity = opacity.toFixed(3);
   }
 
