@@ -55,6 +55,7 @@ h1, h2 { font-weight: 300; letter-spacing: -0.035em; line-height: 1.15; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 7px;
   min-height: 34px;
   padding: 0 13px;
   border: 0;
@@ -114,7 +115,7 @@ h1, h2 { font-weight: 300; letter-spacing: -0.035em; line-height: 1.15; }
 .lead { color: var(--muted); font-size: 16px; max-width: 62ch; }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 4px; }
 .hero-actions .segmented-group > a { min-height: 38px; padding: 0 16px; }
-.quiet-link { color: var(--muted); font-size: 13px; padding: 6px 4px; }
+.quiet-link { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 13px; padding: 2px 0; }
 .quiet-link:hover { color: var(--text); }
 .meta-note { color: var(--muted); font-size: 12px; }
 
