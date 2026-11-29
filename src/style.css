@@ -50,7 +50,7 @@ h2 { font-size: 24px; }
 .header { min-height: 62px; padding: 0 22px; border-bottom: 1px solid #2b3033; background: #17191c; }
 .header-controls { min-width: 0; }
 .header-controls .dropdown { max-width: min(30vw, 265px); }
-.output-preset-group {
+.segmented-group {
   display: inline-flex;
   align-items: stretch;
   min-width: 0;
@@ -58,23 +58,39 @@ h2 { font-size: 24px; }
   border-radius: 6px;
   background: #202327;
 }
-.output-preset-group .dropdown {
+.segmented-group > button,
+.segmented-group > .dropdown {
   border: 0;
   border-radius: 0;
   background: transparent;
 }
-.output-preset-group .dropdown:first-child {
-  max-width: min(26vw, 240px);
+.segmented-group > button:hover:not(:disabled),
+.segmented-group > .dropdown:hover:not(:disabled) {
+  background: #2b3035;
+}
+.segmented-group > :first-child {
   border-top-left-radius: 5px;
   border-bottom-left-radius: 5px;
 }
-.output-preset-group .dropdown:last-child {
-  max-width: min(20vw, 175px);
-  border-left: 1px solid var(--border);
+.segmented-group > :last-child {
   border-top-right-radius: 5px;
   border-bottom-right-radius: 5px;
 }
-.output-preset-group .dropdown:focus-visible { outline-offset: -2px; position: relative; z-index: 1; }
+.segmented-group > :not(:first-child) {
+  border-left: 1px solid var(--border);
+}
+.segmented-group > button[aria-pressed="true"],
+.segmented-group > button[aria-expanded="true"] {
+  background: #24322f;
+  color: var(--accent);
+}
+.segmented-group > button[aria-pressed="true"]:hover:not(:disabled),
+.segmented-group > button[aria-expanded="true"]:hover:not(:disabled) {
+  background: #2b3c38;
+}
+.segmented-group > :focus-visible { outline-offset: -2px; position: relative; z-index: 1; }
+.output-preset-group .dropdown:first-child { max-width: min(26vw, 240px); }
+.output-preset-group .dropdown:last-child { max-width: min(20vw, 175px); }
 .title-switch, .title-switch[aria-pressed="true"] {
   display: grid;
   justify-items: center;
@@ -173,9 +189,8 @@ h2 { font-size: 24px; }
 }
 .inspector .add-band { margin-left: auto; }
 .bottom { min-height: 88px; padding: 6px 22px; border-top: 1px solid #2b3033; background: #17191c; }
-.panel-toggles { display: flex; flex-wrap: wrap; gap: 5px; margin-left: auto; justify-content: end; }
+.panel-toggles { margin-left: auto; }
 .panel-toggles span { color: var(--muted); }
-.panel-toggles button[aria-expanded="true"] { border-color: #557569; color: var(--accent); }
 .muted { color: var(--muted); }
 .field { display: grid; gap: 5px; color: var(--muted); font-size: 12px; }
 .field input { width: 93px; font-variant-numeric: tabular-nums; }

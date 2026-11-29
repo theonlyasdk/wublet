@@ -511,7 +511,7 @@ function App() {
           <span className="title-action" aria-hidden="true"><Power />{routingOn ? "Turn off" : "Turn on"}</span>
         </button></h1>
         <div className="header-controls">
-          <div className="output-preset-group" role="group" aria-label="Listening output and preset">
+          <div className="output-preset-group segmented-group" role="group" aria-label="Listening output and preset">
             <Dropdown label="Listening output" placeholder="Speakers or headphones" icon={<Headphones aria-hidden="true" />} value={data.output} disabled={busy}
               options={outputChoices} change={selectOutput} />
             <Dropdown label="Preset" value={associated} disabled={busy}
@@ -553,7 +553,7 @@ function App() {
           <span className="status"><i className={meter.status === "Active" && routingOn && !waiting ? "live" : ""} />
             {data.suspended ? "Wublet off" : waiting ? "Audio setup required" : !inputName ? "Virtual playback device disconnected"
               : data.input !== systemOutput ? "Set the virtual device as Windows output" : meter.status}</span>
-          <div className="actions">
+          <div className="segmented-group" role="group" aria-label="Equalizer actions">
             <button aria-pressed={settings.bypass} onClick={() => edit({ bypass: !settings.bypass })}><Power aria-hidden="true" />Bypass</button>
             <button aria-haspopup="dialog" disabled={busy} onClick={() => {
               if (waiting || data.input !== systemOutput) void automaticSetup();
@@ -592,10 +592,12 @@ function App() {
               format={dbText} change={(gain) => changeBand(band.id, { gain })} />}
             <Knob label="Q" value={band.q} min={0.25} max={12} step={0.01} logarithmic reset={0.707}
               format={(q) => q.toFixed(2)} change={(q) => changeBand(band.id, { q })} />
-            <button aria-label="Bypass band" title="Bypass band" aria-pressed={!band.enabled}
-              onClick={() => changeBand(band.id, { enabled: !band.enabled })}><Power aria-hidden="true" /></button>
-            <button aria-label="Remove band" title="Remove band"
-              onClick={() => { edit({ bands: settings.bands.filter(({ id }) => id !== band.id) }); setSelected(null); }}><Trash2 aria-hidden="true" /></button>
+            <div className="segmented-group" role="group" aria-label="Band actions">
+              <button aria-label="Bypass band" title="Bypass band" aria-pressed={!band.enabled}
+                onClick={() => changeBand(band.id, { enabled: !band.enabled })}><Power aria-hidden="true" /></button>
+              <button aria-label="Remove band" title="Remove band"
+                onClick={() => { edit({ bands: settings.bands.filter(({ id }) => id !== band.id) }); setSelected(null); }}><Trash2 aria-hidden="true" /></button>
+            </div>
           </> : <span className="muted">Double-click the graph to add a band.</span>}
           <button className="add-band" onClick={() => add()} disabled={settings.bands.length >= 16}><Plus aria-hidden="true" />Add band</button>
         </div>
@@ -612,7 +614,7 @@ function App() {
             setEqRange(range);
             localStorage.setItem("wublet.eqRange", String(range));
           }} />
-        <div className="panel-toggles">
+        <div className="panel-toggles segmented-group" role="group" aria-label="Panels">
           <button aria-expanded={mixer} aria-controls={mixer ? "mixer-panel" : undefined}
             onClick={() => setMixer(!mixer)}><SlidersHorizontal aria-hidden="true" />Mixer</button>
           <button aria-expanded={rack} aria-controls={rack ? "effects-rack" : undefined}
