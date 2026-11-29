@@ -8,7 +8,7 @@
     <meta name="theme-color" content="#121416">
     <link rel="icon" type="image/png" href="assets/icon.png">
     <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="style.css?v=4">
+    <link rel="stylesheet" href="style.css?v=5">
   </head>
   <body>
     <header class="topbar">
@@ -120,6 +120,15 @@
                 <div class="meter-track"><div class="meter-level" id="meter-r" style="clip-path: inset(100% 0 0)"></div></div>
               </div>
               <span>Out</span>
+            </div>
+          </div>
+          <div class="eq-bottom">
+            <div class="eq-knobs" id="eq-knobs"></div>
+            <div class="eq-bottom-actions">
+              <button type="button" id="add-band-btn" class="eq-action-btn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+                Add band
+              </button>
             </div>
           </div>
         </div>
@@ -297,6 +306,6 @@
       </div>
     </footer>
 
-    <script src="app.js?v=3" defer></script>
+    <script src="app.js?v=5" defer></script>
   </body>
 </html>
