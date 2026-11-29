@@ -6,6 +6,11 @@
   </picture>
 </p>
 
+<p align="center">
+  <a href="https://theonlyasdk.github.io/wublet/"><strong>Website &amp; Live EQ Demo</strong></a> ·
+  <a href="https://github.com/theonlyasdk/wublet/releases/latest"><strong>Download Latest Release</strong></a>
+</p>
+
 A Windows desktop equalizer with a Rust audio engine and a Tauri interface. It includes stereo parametric EQ, adaptive bass, treble, a live spectrum, per-output presets, and a reorderable effects rack.
 
 **Stereo Width** and **Spatial Expander** show the stereo output on a live vectorscope. Add **Spectrogram** from the Effects menu to see separate left and right frequency histories.
@@ -43,6 +48,9 @@ Apps routed directly to another output play outside this signal path.
 
 **How do the virtual device, Bass control, and limiter work?**  
 The virtual endpoint's shared-mode mix feeds the EQ. The Bass control uses available headroom to bring up the lows and reduces the requested boost as peaks approach the limit. The output limiter remains active during bypass.
+
+**Windows shows "Windows protected your PC" — is it safe?**  
+Yes. Wublet is an open-source indie app without an EV code-signing certificate yet, so Windows SmartScreen warns on new releases. Click **More info** → **Run anyway**, or verify your download against `SHA256SUMS.txt` on the [Releases](https://github.com/theonlyasdk/wublet/releases) page.
 
 ## Roadmap
 

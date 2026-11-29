@@ -6,9 +6,20 @@
     <title>Wublet — Precision Windows Desktop Equalizer</title>
     <meta name="description" content="A lightweight Windows desktop equalizer with a Rust audio engine and Tauri interface. Stereo parametric EQ, adaptive bass, live spectrum, per-device presets, and an effects rack.">
     <meta name="theme-color" content="#121416">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://theonlyasdk.github.io/wublet/">
+    <meta property="og:title" content="Wublet — Audio EQ made easy, on PC">
+    <meta property="og:description" content="A fast Windows desktop equalizer with a Rust audio engine, 16-band stereo parametric EQ, adaptive Bass, live spectrum &amp; vectorscope, and per-device presets.">
+    <meta property="og:image" content="https://theonlyasdk.github.io/wublet/assets/screenshot.png">
+    <meta property="og:image:width" content="1044">
+    <meta property="og:image:height" content="754">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Wublet — Audio EQ made easy, on PC">
+    <meta name="twitter:description" content="A fast Windows desktop equalizer with a Rust audio engine, 16-band stereo parametric EQ, adaptive Bass, live spectrum &amp; vectorscope, and per-device presets.">
+    <meta name="twitter:image" content="https://theonlyasdk.github.io/wublet/assets/screenshot.png">
     <link rel="icon" type="image/png" href="assets/icon.png">
     <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="style.css?v=7">
+    <link rel="stylesheet" href="style.css?v=8">
   </head>
   <body>
     <canvas id="cursor-grid" class="cursor-grid-bg" aria-hidden="true"></canvas>
@@ -294,6 +305,10 @@
           <summary>Where does Wublet store its settings and presets?</summary>
           <p>Everything—presets, per-device mappings, and preferences—is saved locally in <code>%LOCALAPPDATA%\ASDK\Wublet</code>.</p>
         </details>
+        <details>
+          <summary>Windows shows "Windows protected your PC" when I run it — is it safe?</summary>
+          <p>Yes. Wublet is an open-source indie app and isn't EV-code-signed yet, so Microsoft Defender SmartScreen warns on new downloads. Click <strong>More info</strong> → <strong>Run anyway</strong>, or verify the file's SHA-256 hash against <code>SHA256SUMS.txt</code> on the <a href="https://github.com/theonlyasdk/wublet/releases">Releases</a> page.</p>
+        </details>
       </section>
     </main>
 
@@ -324,7 +339,7 @@
       </div>
     </footer>
 
-    <script src="cursor-grid.js?v=3" defer></script>
+    <script src="cursor-grid.js?v=4" defer></script>
     <script src="app.js?v=6" defer></script>
   </body>
 </html>

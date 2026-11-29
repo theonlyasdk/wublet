@@ -98,7 +98,12 @@ h1, h2 { font-weight: 300; letter-spacing: -0.035em; line-height: 1.15; }
   position: sticky;
   top: 0;
   z-index: 20;
-  border-bottom: 1px solid #2b3033;
+  border-bottom: 1px solid transparent;
+  background: transparent;
+  transition: background-color 220ms ease, border-color 220ms ease;
+}
+.topbar.scrolled {
+  border-bottom-color: #2b3033;
   background: rgba(23, 25, 28, 0.88);
   backdrop-filter: blur(12px);
 }

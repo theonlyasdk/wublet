@@ -351,7 +351,9 @@ void main() {
   }, { passive: true });
 
   const playground = document.getElementById("playground");
+  const topbar = document.querySelector(".topbar");
   function updateScrollFade() {
+    if (topbar) topbar.classList.toggle("scrolled", window.scrollY > 8);
     if (!playground) {
       canvas.style.opacity = "1";
       return;
