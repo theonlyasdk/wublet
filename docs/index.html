@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Wublet — Precision Windows Desktop Equalizer</title>
+    <meta name="description" content="A lightweight Windows desktop equalizer with a Rust audio engine and Tauri interface. Stereo parametric EQ, adaptive bass, live spectrum, per-device presets, and an effects rack.">
+    <meta name="theme-color" content="#121416">
+    <link rel="icon" type="image/png" href="assets/icon.png">
+    <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a class="brand" href="#top" aria-label="Wublet home">
+          <img src="assets/icon.png" alt="" width="24" height="24">
+          <span>Wublet</span>
+        </a>
+        <nav class="nav" aria-label="Primary">
+          <a href="#playground">EQ Preview</a>
+          <a href="#features">Features</a>
+          <a href="#setup">Setup</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+        <div class="segmented-group topbar-cta" role="group" aria-label="Download and source">
+          <a class="btn-link primary-seg" href="https://github.com/theonlyasdk/wublet/releases/download/v0.1.3/Wublet_0.1.3_x64-setup.exe">Download v0.1.3</a>
+          <a class="btn-link" href="https://github.com/theonlyasdk/wublet">GitHub</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero container">
+        <div class="hero-copy">
+          <div class="status-pill"><i aria-hidden="true"></i>Windows 11 x64 · Rust DSP · MIT Open Source</div>
+          <h1>System-wide audio shaping, <span class="accent">zero bloat.</span></h1>
+          <p class="lead">
+            Wublet is a fast Windows desktop equalizer with a Rust audio engine and a distraction-free studio interface.
+            Shape up to 16 stereo bands, protect headroom with adaptive Bass, inspect stereo width on a live vectorscope, and switch presets automatically per output device.
+          </p>
+          <div class="hero-actions">
+            <div class="segmented-group" role="group" aria-label="Download Wublet v0.1.3">
+              <a class="btn-link primary" href="https://github.com/theonlyasdk/wublet/releases/download/v0.1.3/Wublet_0.1.3_x64-setup.exe">
+                Download Installer
+              </a>
+              <a class="btn-link" href="https://github.com/theonlyasdk/wublet/releases/download/v0.1.3/wublet.exe">
+                Portable .exe
+              </a>
+            </div>
+            <a class="btn-link quiet-link" href="https://github.com/theonlyasdk/wublet/releases">All releases</a>
+          </div>
+          <p class="meta-note">Requires <a href="https://vb-audio.com/Cable/" target="_blank" rel="noopener">VB-CABLE</a> for system-wide Windows routing · 2.36 MB installer</p>
+        </div>
+
+        <figure class="hero-window reveal">
+          <div class="window-chrome" aria-hidden="true">
+            <span class="window-title"><img src="assets/icon.png" alt="" width="14" height="14">Wublet</span>
+            <span class="window-dots"><i></i><i></i><i></i></span>
+          </div>
+          <img src="assets/screenshot.png" alt="Wublet desktop interface showing parametric EQ graph, live spectrum, output meters, mixer knobs, and effects rack" width="1050" height="730">
+        </figure>
+      </section>
+
+      <section id="playground" class="section container reveal">
+        <div class="section-head">
+          <div>
+            <h2>Interactive EQ response preview</h2>
+            <p class="muted">Switch built-in presets or drag any filter node directly on the graph.</p>
+          </div>
+          <div class="playground-controls">
+            <div class="segmented-group" id="preset-tabs" role="group" aria-label="EQ presets">
+              <button type="button" data-preset="Warm &amp; Musical" aria-pressed="true">Warm &amp; Musical</button>
+              <button type="button" data-preset="Bass Boost" aria-pressed="false">Bass Boost</button>
+              <button type="button" data-preset="Vocal Clarity" aria-pressed="false">Vocal Clarity</button>
+              <button type="button" data-preset="Electronic &amp; Pop" aria-pressed="false">Electronic</button>
+              <button type="button" data-preset="Flat" aria-pressed="false">Flat</button>
+            </div>
+            <button type="button" id="bypass-btn" class="bypass-btn" aria-pressed="false">Bypass</button>
+          </div>
+        </div>
+
+        <div class="eq-shell">
+          <div class="eq-bar">
+            <span class="status"><i class="live" id="preview-dot"></i><span id="preview-status">Active · 48 kHz · Drag nodes to preview</span></span>
+            <span class="readout" id="node-readout">Band 1 · Bell · 250 Hz · +1.5 dB</span>
+          </div>
+          <div class="eq-stage">
+            <svg id="eq-svg" viewBox="0 0 900 300" role="img" aria-label="Interactive parametric equalizer frequency response graph"></svg>
+            <div class="meters" aria-hidden="true">
+              <div class="meter-tracks">
+                <div class="meter-track"><div class="meter-level" style="clip-path: inset(28% 0 0)"></div></div>
+                <div class="meter-track"><div class="meter-level" style="clip-path: inset(32% 0 0)"></div></div>
+              </div>
+              <span>Out</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" class="section container">
+        <div class="section-head">
+          <div>
+            <h2>Built like a studio insert</h2>
+            <p class="muted">Every control maps straight to a real-time 48 kHz Rust DSP chain.</p>
+          </div>
+        </div>
+
+        <div class="feature-grid">
+          <article class="card reveal" style="--card-accent: #9ae4cc">
+            <h3>Parametric EQ</h3>
+            <p>Up to 16 stereo bands with Bell, Low/High Shelf, Low/High Cut, and Notch filters, smoothed biquad transitions, and ±6 to ±36 dB graph range.</p>
+          </article>
+          <article class="card reveal" style="--card-accent: #73e0c2">
+            <h3>Adaptive Bass &amp; Peak Limiter</h3>
+            <p>Headroom-aware Bass brings up lows without clipping and backs off cleanly near 0 dBFS, backed by a sinc-interpolated lookahead true-peak limiter.</p>
+          </article>
+          <article class="card reveal" style="--card-accent: #e5b48e">
+            <h3>Compressor</h3>
+            <p>Interactive transfer curve, gain-reduction meter, Peak or RMS detection, soft knee, dry/wet mix, and optional auto makeup gain.</p>
+          </article>
+          <article class="card reveal" style="--card-accent: #efa195">
+            <h3>Saturation &amp; Tone</h3>
+            <p>Reorderable Soft, Tube, and Hard waveshaping stages alongside customizable Bass/Treble shelf frequencies, Q, pre-gain, post-gain, and stereo pan.</p>
+          </article>
+          <article class="card reveal" style="--card-accent: #aab8f1">
+            <h3>Vectorscope &amp; Spectrogram</h3>
+            <p>Widen or mono-anchor lows with Spatial Expander &amp; Stereo Width, and double-click the vectorscope or dual-channel spectrogram for spotlight view.</p>
+          </article>
+          <article class="card reveal" style="--card-accent: #83aaff">
+            <h3>Per-Device Presets &amp; Tray</h3>
+            <p>Assign presets to specific headphones or speakers so Wublet switches automatically, and restore Windows playback defaults cleanly on quit.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="setup" class="section container reveal">
+        <div class="section-head">
+          <div>
+            <h2>Up and running in a minute</h2>
+            <p class="muted">No driver signing hacks or registry editing required.</p>
+          </div>
+        </div>
+
+        <ol class="steps">
+          <li>
+            <span class="step-num">1</span>
+            <div>
+              <h3>Install VB-CABLE</h3>
+              <p>Download and install <a href="https://vb-audio.com/Cable/" target="_blank" rel="noopener">VB-CABLE</a> once so Windows has a virtual playback endpoint.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-num">2</span>
+            <div>
+              <h3>Click Set up audio</h3>
+              <p>Wublet detects the virtual cable, keeps your current listening output, and switches Windows playback through the engine automatically.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-num">3</span>
+            <div>
+              <h3>Shape your sound</h3>
+              <p>Play audio, turn the Bass knob or double-click the graph to add bands, and assign per-device presets for speakers or Bluetooth headphones.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section id="faq" class="section container accordion reveal" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">Frequently asked questions</h2>
+        <details>
+          <summary>What happens when I close the window?</summary>
+          <p>Closing the window minimizes Wublet to the Windows system tray so audio processing continues uninterrupted. You can toggle this behavior in Settings or from the tray menu.</p>
+        </details>
+        <details>
+          <summary>How does quitting affect my Windows audio output?</summary>
+          <p>Quitting from the tray automatically restores your previous Windows playback defaults after automatic setup. If you routed audio manually, switch Windows back to a physical output before quitting.</p>
+        </details>
+        <details>
+          <summary>Why isn't a specific app's audio going through Wublet?</summary>
+          <p>Apps configured to output directly to another playback device (or using exclusive mode) bypass the default Windows virtual endpoint and play outside this signal path.</p>
+        </details>
+        <details>
+          <summary>Where does Wublet store its config and presets?</summary>
+          <p>All presets, device mappings, and settings are stored locally in <code>%LOCALAPPDATA%\ASDK\Wublet</code>.</p>
+        </details>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <img src="assets/wublet-banner.png" alt="Wublet" height="28">
+          <p class="muted">Licensed under the <a href="https://github.com/theonlyasdk/wublet/blob/main/LICENSE">MIT License</a> · See <a href="https://github.com/theonlyasdk/wublet/blob/main/NOTICE">NOTICE</a> for third-party credits. The Wublet name and logo are reserved.</p>
+        </div>
+        <div class="footer-links">
+          <a href="https://github.com/theonlyasdk/wublet">Repository</a>
+          <a href="https://github.com/theonlyasdk/wublet/releases">Releases</a>
+          <a href="https://github.com/theonlyasdk/wublet/issues">Issues</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
